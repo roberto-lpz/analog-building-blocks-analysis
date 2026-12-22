@@ -38,18 +38,18 @@ Open-loop `.ac` result: **+4.31 dB (`1.642×`) at 9.928 MHz (`0.00°`)**; steady
 - **Operating headroom check (`.op`/`.tran`):** With `VCC = 12 V`, `ICQ = 3.12 mA`, `RC = 1.3 kΩ`, and `βDC = 206.1`, the DC node voltages sit at `VCQ ≈ 7.94 V` and `VEQ ≈ 3.17 V`, leaving `~2.20 V` above emitter voltage at `Vc_min = 5.37 V`.
 - **Split emitter degeneration rationale:** `RE = RE1 + RE2`, with only `RE1` AC-bypassed by `CE`, sets a controlled small-signal gain (`Av ≈ 3.8`) instead of fully bypassing `RE` (which would cause excessive gain and hard clipping), while preserving startup margin against inductor loss (`Rser = 1 Ω`, `QL ≈ 63`).
 
-### 2.2 Symbolic Derivation (Lossless Prototype & Loss Note)
-Neglecting `ro` and assuming an unloaded base at the oscillation frequency (`R1 || R2 || Rin,b ≈ 8.7 kΩ >> X_C2 = 31.2 Ω` at 10 MHz):
-
-$$g_m' = \frac{\beta}{h_{ie} + (\beta + 1)R_{E2}} \approx \frac{1}{r_e + R_{E2}}, \qquad A_v = g_m' R_C$$
+### 2.2 Symbolic Barkhausen Summary
+Neglecting `ro` and assuming an unloaded base at 10 MHz (`R1 || R2 || Rin,b ≈ 8.7 kΩ >> X_C2 = 31.2 Ω`), with degenerated stage gain $A_v \approx R_C / (r_e + R_{E2})$, the ideal third-order loop gain is:
 
 $$T(s) = \frac{v_x}{v_i}(s) = \frac{-A_v}{C_1 C_2 L R_C s^3 + C_2 L s^2 + (C_1 + C_2)R_C s + 1}$$
 
-For $s = j\omega$, enforcing $\operatorname{Im}\{D(j\omega_0)\} = 0$ with $\operatorname{Re}\{D(j\omega_0)\} < 0$ yields:
+Applying Barkhausen's condition at $s = j\omega_0$ ($\operatorname{Im}\{D\} = 0$, $\operatorname{Re}\{D\} < 0$) gives:
 
 $$\omega_0 = \frac{1}{\sqrt{L C_{eq}}}, \qquad C_{eq} = \frac{C_1 C_2}{C_1 + C_2}, \qquad A_{v,\min} = \frac{C_2}{C_1}$$
 
-With `C1 = C2 = 510 pF` (`Ceq = 255.0 pF`) and `L1 = 1 µH`, the ideal/E24 resonant frequency is $f_0 = 9.967\ \mathrm{MHz}$. Including `Rser = 1 Ω` in the damped tank model with the `.op` transconductance (`Av = 3.825`) yields an unloaded analytical loop gain of `|T(jω0)| = 1.643×` (`+4.31 dB`), matching LTspice `.ac` within `0.01 dB`. *(Damped closed-form equation with `Rser`: `[TODO: paste damped T(s) expression from colpitts-barkhausen.wxmx]`.)*
+With `C1 = C2 = 510 pF` (`Ceq = 255.0 pF`) and `L1 = 1 µH`, the ideal E24 frequency is **9.967 MHz**. Adding inductor loss (`Rser = 1 Ω`) with the `.op` gain (`Av = 3.825`) yields **`|T(jω0)| = 1.643×` (`+4.31 dB`)**, matching LTspice `.ac` within **0.01 dB**.
+
+*Full algebraic steps (hybrid-π derivation with `hie`, damped `T(s)` with `Rser = 1 Ω`, and closed-loop base-loading note): see `docs/calculations/colpitts-derivation.pdf` and `docs/calculations/colpitts-barkhausen.wxmx`.*
 
 ### 2.3 Component Selection Rationale
 
