@@ -43,7 +43,7 @@ Neglecting `ro` and assuming an unloaded base at 10 MHz (`R1 || R2 || Rin,b ≈ 
 
 $$T(s) = \frac{v_x}{v_i}(s) = \frac{-A_v}{C_1 C_2 L R_C s^3 + C_2 L s^2 + (C_1 + C_2)R_C s + 1}$$
 
-Applying Barkhausen's condition at $s = j\omega_0$ ($\operatorname{Im}\{D\} = 0$, $\operatorname{Re}\{D\} < 0$) gives:
+Applying Barkhausen's condition at $s = j\omega_0$ ($\mathrm{Im}(D) = 0$, $\mathrm{Re}(D) < 0$) gives:
 
 $$\omega_0 = \frac{1}{\sqrt{L C_{eq}}}, \qquad C_{eq} = \frac{C_1 C_2}{C_1 + C_2}, \qquad A_{v,\min} = \frac{C_2}{C_1}$$
 
