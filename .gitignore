@@ -1,0 +1,15 @@
+# LTspice generated outputs (do not commit)
+*.raw
+*.log
+*.op.raw
+*.fft
+*.net
+*.db
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/*
+!.vscode/settings.json
